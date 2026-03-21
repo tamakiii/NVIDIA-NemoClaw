@@ -3,7 +3,7 @@
 
 const HOST_GATEWAY_URL = "http://host.openshell.internal";
 const CONTAINER_REACHABILITY_IMAGE = "curlimages/curl:8.10.1";
-const DEFAULT_OLLAMA_MODEL = "nemotron-3-nano:30b";
+const DEFAULT_OLLAMA_MODEL = "qwen3.5:9b";
 
 function getLocalProviderBaseUrl(provider) {
   switch (provider) {
