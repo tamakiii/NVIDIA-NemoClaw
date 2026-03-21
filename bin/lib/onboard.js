@@ -449,7 +449,7 @@ async function createSandbox(gpu) {
   const dockerfileCandidates = [
     process.env.NEMOCLAW_DOCKERFILE,
     path.join(process.cwd(), "Dockerfile.nemoclaw"),
-    path.join(process.cwd(), "etc", "nemoclaw.Dockerfile"),
+    path.join(process.cwd(), "docker", "nemoclaw", "Dockerfile"),
     path.join(ROOT, "Dockerfile"),
   ].filter(Boolean);
   const dockerfilePath = dockerfileCandidates.find((candidate) => fs.existsSync(candidate));
