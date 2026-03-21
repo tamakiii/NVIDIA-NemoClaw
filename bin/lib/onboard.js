@@ -476,9 +476,6 @@ async function createSandbox(gpu) {
   if (process.env.NVIDIA_API_KEY) {
     envArgs.push(`NVIDIA_API_KEY=${shellQuote(process.env.NVIDIA_API_KEY)}`);
   }
-  if (process.env.DISCORD_BOT_TOKEN) {
-    envArgs.push(`DISCORD_BOT_TOKEN=${shellQuote(process.env.DISCORD_BOT_TOKEN)}`);
-  }
 
   // Run without piping through awk — the pipe masked non-zero exit codes
   // from openshell because bash returns the status of the last pipeline
