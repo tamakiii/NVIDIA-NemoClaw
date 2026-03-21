@@ -8,6 +8,7 @@
 # Optional env:
 #   NVIDIA_API_KEY   API key for NVIDIA-hosted inference
 #   CHAT_UI_URL      Browser origin that will access the forwarded dashboard
+#   DISCORD_BOT_TOKEN  Discord bot token to seed into OpenClaw config
 
 set -euo pipefail
 
@@ -71,6 +72,13 @@ if proxy:
     channels = cfg.setdefault('channels', {})
     discord = channels.setdefault('discord', {})
     discord.setdefault('proxy', proxy)
+
+discord_token = os.environ.get('DISCORD_BOT_TOKEN')
+if discord_token:
+    channels = cfg.setdefault('channels', {})
+    discord = channels.setdefault('discord', {})
+    discord['token'] = discord_token
+    discord['enabled'] = True
 
 with open(config_path, 'w') as f:
     json.dump(cfg, f, indent=2)
