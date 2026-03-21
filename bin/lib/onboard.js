@@ -446,18 +446,12 @@ async function createSandbox(gpu) {
   const { mkdtempSync } = require("fs");
   const os = require("os");
   const buildCtx = fs.mkdtempSync(path.join(os.tmpdir(), "nemoclaw-build-"));
-  const dockerfileCandidates = [
-    process.env.NEMOCLAW_DOCKERFILE,
-    path.join(process.cwd(), "Dockerfile.nemoclaw"),
-    path.join(process.cwd(), "docker", "nemoclaw", "Dockerfile"),
-    path.join(ROOT, "Dockerfile"),
-  ].filter(Boolean);
-  const dockerfilePath = dockerfileCandidates.find((candidate) => fs.existsSync(candidate));
-  if (!dockerfilePath) {
-    console.error("  No Dockerfile found for sandbox build.");
+  const dockerfilePath = process.env.NEMOCLAW_DOCKERFILE || path.join(ROOT, "Dockerfile");
+  if (!fs.existsSync(dockerfilePath)) {
+    console.error(`  Dockerfile not found: ${dockerfilePath}`);
     process.exit(1);
   }
-  if (dockerfilePath !== path.join(ROOT, "Dockerfile")) {
+  if (process.env.NEMOCLAW_DOCKERFILE) {
     console.log(`  Using custom sandbox Dockerfile: ${dockerfilePath}`);
   }
   fs.copyFileSync(dockerfilePath, path.join(buildCtx, "Dockerfile"));
