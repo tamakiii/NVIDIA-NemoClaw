@@ -92,10 +92,9 @@ origins = ['http://127.0.0.1:18789']; \
 origins = list(dict.fromkeys(origins + [chat_origin])); \
 config = { \
     'agents': {'defaults': {'model': {'primary': model}}}, \
-    'models': {'mode': 'merge', 'providers': {'nvidia': { \
+    'models': {'mode': 'merge', 'providers': {'ollama': { \
         'baseUrl': 'https://inference.local/v1', \
         'apiKey': 'openshell-managed', \
-        'api': 'openai-completions', \
         'models': [{'id': model.split('/')[-1], 'name': model, 'reasoning': False, 'input': ['text'], 'cost': {'input': 0, 'output': 0, 'cacheRead': 0, 'cacheWrite': 0}, 'contextWindow': 131072, 'maxTokens': 4096}] \
     }}}, \
     'gateway': { \
